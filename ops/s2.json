@@ -1,0 +1,2 @@
+{"dur":14,"hook":"EasyCard empty?<br><y>Top up in 4 steps</y>","red":"NT$0?","green":"EASY","zh":"我要儲值 500 元","en":"Top up NT$500, please","q":"Which card do you use: EasyCard or iPass? Comment ▼","steps":["Card on counter","Show the card","Pay cash","Check balance"],
+"cap":[[0,"Gate says <y>NO</y>?"],[1.2,"Card is <y>empty</y>"],[2.2,"Go to the <y>counter</y>"],[3.2,"1 · card on the <y>counter</y>"],[4.8,"2 · show <y>this</y>"],[6.4,"3 · pay <y>cash</y>"],[8.0,"4 · check <y>balance</y>"],[9.6,"Usually <y>NT$100</y> steps"],[10.8,"Tap the <y>avatar</y>"]]}

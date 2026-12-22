@@ -1,0 +1,2 @@
+{"dur":14,"hook":"Parcel at 7‑Eleven?<br><y>No Chinese?</y>","red":"LOST?","green":"4 STEPS","zh":"我要取貨，手機末三碼是 ___","en":"Parcel pickup. Last 3 digits of my phone: ___","q":"What's hardest at the store for you? Comment ▼","steps":["SMS arrives","Show the card","Last 3 digits","Sign & go"],
+"cap":[[0,"Parcel waiting?"],[1.2,"No <y>Chinese</y>?"],[2.2,"Show <y>this</y>."],[3.2,"1 · <y>SMS</y> arrives"],[4.8,"2 · show the <y>card</y>"],[6.4,"3 · <y>last 3</y> digits"],[8.0,"4 · <y>sign</y> & go"],[9.6,"Screenshot <y>this</y>"],[10.8,"Tap the <y>avatar</y>"]]}
