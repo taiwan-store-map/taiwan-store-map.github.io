@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taiwan convenience store map</title>
+<meta name="claude:search" content="A guide for foreigners in Taiwan with one page per home country. Pick your flag to open your country's page in English or Chinese, with an option to switch to your own language; each page shows how many people from that country are in Taiwan, step-by-step convenience store services for living and visiting, a Chinese phrase card for the clerk, and the questions people from that country ask most. An overview page tracks all foreigners in Taiwan. Black and gold design with flag tiles, icons and bar charts.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+TC:wght@500;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0a08);--card:light-dark(#f4f4f2,#16140f);--line:light-dark(#e2ddd0,#2c271c);--ink:light-dark(#17140d,#f4ecd8);--mute:light-dark(#62584a,#a89a7c);--gold:light-dark(#8a5f00,#e8b84a);--glow:light-dark(#f3d27a,#ffd76a);--g7:#00843d;--fm:#00a0e2;--hl:#e60012;--ok:#f39800}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,"Noto Sans TC",system-ui,sans-serif;overflow:hidden;top:0!important}
+h1,h2,h3,.zh{font-family:"Noto Sans TC",Inter,sans-serif}
+button,a{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+svg.i{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.view{height:100dvh;display:none}.view.on{display:grid}
+.goog-te-banner-frame,#goog-gt-tt,.skiptranslate iframe{display:none!important}#gt{display:none}
+.flag{width:28px;height:20px;border-radius:4px;display:inline-block;flex:none;box-shadow:0 0 0 1px #0003}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.auth{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;font-weight:700;font-size:13px;min-height:40px;background:var(--ink);color:var(--bg)}
+.auth b{width:24px;height:24px;border-radius:50%;background:var(--gold);color:#0b0a08;display:grid;place-items:center;font-size:12px}
+.goal .tg .auth{min-height:28px;padding:3px 10px;font-size:12px;background:#0b0a08;color:var(--glow)}
+.goal .tg .auth b{width:18px;height:18px;font-size:11px}
+.pg a{position:relative}.pg a.ok::after{content:"";position:absolute;right:-3px;top:-3px;width:10px;height:10px;border-radius:50%;background:#2fbf71;box-shadow:0 0 0 2px var(--card)}
+.donebtn{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:14px;border:2px solid var(--gold);font-weight:800;font-size:15px;min-height:48px;color:var(--gold)}
+.donebtn.on{background:#2fbf71;border-color:#2fbf71;color:#fff}
+.topics div{position:relative}.topics .star{position:absolute;right:6px;top:6px;width:36px;height:36px;border-radius:10px;font-size:20px;line-height:1;color:var(--mute)}
+.topics .star.on{color:var(--gold)}
+.ask{display:grid;gap:6px}.ask textarea{width:100%;min-height:70px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;font-family:inherit;font-size:16px;line-height:1.4;resize:none}
+.ask button{justify-self:end;padding:8px 16px;border-radius:99px;background:var(--gold);color:#0b0a08;font-weight:800;min-height:40px}
+.ask small,.priv{font-size:12px;color:var(--mute)}
+.prog{font-size:11px;font-weight:800;color:#2fbf71;margin-left:2px}
+.menu{position:fixed;z-index:30;background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:10px;display:none;gap:6px;min-width:220px;box-shadow:0 10px 40px #0006}
+.menu.on{display:grid}.menu button{padding:8px 10px;border-radius:10px;border:1px solid var(--line);text-align:left;min-height:40px}
+@media(max-width:820px){.side:has(.ask) .keys{display:none}.topics{overflow:auto;align-content:start}.ask textarea{min-height:52px}.donebtn{min-height:42px;padding:8px}}
+</style>
+</head>
+<body>
+<div id="gt"></div><div class="menu" id="menu"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="atm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M9 16v4M15 16v4M8 10h8"/></symbol>
+<symbol id="bill" viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h3"/></symbol>
+<symbol id="card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 15h4M2 10h20"/></symbol>
+<symbol id="ticket" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3z"/><path d="M14 4v12" stroke-dasharray="2 2"/></symbol>
+<symbol id="wifi" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1"/></symbol>
+<symbol id="box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></symbol>
+<symbol id="print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><rect x="2" y="9" width="20" height="8" rx="2"/><path d="M6 14h12v8H6z"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h0"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M4 8h13v6a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 10h2a2 2 0 0 1 0 4h-2M8 2v3M12 2v3"/></symbol>
+<symbol id="house" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 9v12h14V9"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="plane" viewBox="0 0 24 24"><path d="M2 16l20-8-6 12-3-5z"/><path d="M13 15l-5 5"/></symbol>
+<symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M1 21a8 8 0 0 1 16 0M17 4a4 4 0 0 1 0 8M23 21a8 8 0 0 0-5-7"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M3 21h18M6 17V9M11 17V4M16 17v-6M21 17v-3"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="M10 9l5 3-5 3z"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="M4 20h4L20 8l-4-4L4 16z"/><path d="M14 6l4 4"/></symbol>
+</svg>
+
+<!-- ============ HOME ============ -->
+<style>
+#home{grid-template-rows:auto minmax(0,1fr) auto;background:radial-gradient(ellipse at 75% 40%,color-mix(in srgb,var(--gold) 16%,transparent),transparent 60%),var(--bg)}
+.hbar{display:flex;align-items:center;gap:10px;padding:10px clamp(14px,3vw,32px)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800}
+.logo b{width:30px;height:30px;border-radius:9px;background:var(--gold);color:var(--bg);display:grid;place-items:center;font-size:14px}
+.hbar a{margin-left:auto;display:flex;align-items:center;gap:6px;text-decoration:none;border:1.5px solid var(--gold);color:var(--gold);padding:6px 12px;border-radius:99px;font-weight:600;font-size:13px;min-height:40px}
+.hmain{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(12px,3vw,40px);align-items:center;padding:0 clamp(14px,3vw,32px);overflow:hidden}
+.hl h1{font-size:clamp(28px,4.6vw,54px);line-height:1.05;margin:0;font-weight:900}
+.hl h1 .zh{display:block;color:var(--gold);font-size:.58em;margin-top:6px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 0}
+.nums a{border-left:3px solid var(--gold);padding:2px 0 2px 10px;text-decoration:none}
+.nums strong{display:block;font-size:clamp(22px,3.2vw,38px);font-weight:800;line-height:1.05}
+.nums span{font-size:13px;color:var(--mute)}
+.picker{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(12px,2vw,20px);display:grid;gap:10px}
+.picker h2{margin:0;font-size:clamp(17px,2vw,22px);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.flags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.flags a{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;align-items:center;text-decoration:none;padding:8px;border-radius:12px;border:1px solid var(--line);background:var(--bg);min-height:52px;transition:transform .15s,border-color .15s}
+.flags a:hover{transform:translateY(-2px);border-color:var(--gold)}
+.flags a .flag{grid-row:span 2}
+.flags a b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flags a small{font-size:12px;color:var(--mute);display:flex;gap:6px;white-space:nowrap;overflow:hidden}
+.flags a small em{font-style:normal;color:var(--gold);font-weight:700}
+.hfoot{padding:8px clamp(14px,3vw,32px) 12px;font-size:13px;color:var(--mute)}
+@media(max-width:820px){.hmain{grid-template-columns:minmax(0,1fr);align-content:start;gap:10px}.hl h1{font-size:26px}.nums{margin:8px 0 0}.flags{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.flags a{min-height:44px;padding:5px 6px}.flags a b{font-size:13px}.flags a small{font-size:11px}.picker{padding:10px;gap:6px}}
+</style>
+<section id="home" class="view">
+  <div class="hbar">
+    <span class="logo"><b>24</b>Taiwan Store Map <span class="zh" style="color:var(--mute);font-weight:500">台灣超商地圖</span></span>
+    <button class="auth" data-auth style="margin-left:auto"></button><a href="#people" style="margin-left:0"><svg class="i"><use href="#users"/></svg>Who is here 總覽</a>
+  </div>
+  <div class="hmain">
+    <div class="hl">
+      <h1>One page for your country.<span class="zh">每個國家，一頁自己的超商指南</span></h1>
+      <div class="nums">
+        <a href="#people"><strong>≈1.19M</strong><span>foreigners in Taiwan today 今天在台</span></a>
+        <a href="#people"><strong>1.03M</strong><span>residents 居留</span></a>
+        <a href="#people"><strong>8.57M</strong><span>visits a year 年訪客</span></a>
+      </div>
+    </div>
+    <div class="picker">
+      <h2>Where are you from? <span class="zh" style="color:var(--mute)">你從哪裡來？</span></h2>
+      <div class="flags" id="flags"></div>
+    </div>
+  </div>
+  <div class="hfoot">Each page opens in English or Chinese, and can switch to your language · 每頁預設中文或英文，可再切換成你的語言</div>
+</section>
+
+<!-- ============ COUNTRY ============ -->
+<style>
+#country,#people{grid-template-rows:auto minmax(0,1fr) auto}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px;padding:10px clamp(10px,2vw,24px);border-bottom:1px solid var(--line);background:var(--card)}
+.goal{display:grid;grid-template-columns:auto auto 1fr;gap:6px 10px;align-items:center;border-radius:16px;padding:8px 10px;background:linear-gradient(135deg,var(--gold),color-mix(in srgb,var(--gold) 55%,#000));color:#0b0a08}
+.goal>a{width:40px;height:40px;border-radius:12px;background:#0b0a0822;display:grid;place-items:center;color:#0b0a08;grid-row:span 2}
+.goal .flag{width:42px;height:30px;grid-row:span 2}
+.goal strong{font-size:clamp(15px,1.9vw,21px);line-height:1.1;font-weight:800}
+.goal .tg{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.goal .tg button{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:#0b0a081f;color:#0b0a08;min-height:28px}
+.goal .tg button.cur{background:#0b0a08;color:var(--glow)}
+.rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;position:relative}
+.rail.r5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.st{display:flex;flex-direction:column;gap:5px}
+.st h3{margin:0;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);font-family:Inter,"Noto Sans TC",sans-serif;font-weight:600;white-space:nowrap;overflow:hidden}
+.st h3 b{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;border:1.5px solid var(--gold);color:var(--gold);font-size:13px;flex:none}
+.st.cur h3{color:var(--ink)}.st.cur h3 b{background:var(--gold);color:var(--bg);box-shadow:0 0 14px var(--glow)}
+.pg{display:flex;gap:4px;flex-wrap:wrap}
+.pg a{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);display:grid;place-items:center;text-decoration:none}
+.pg a svg{width:17px;height:17px}
+.pg a.cur{background:var(--gold);color:var(--bg);border-color:var(--gold);box-shadow:0 0 10px color-mix(in srgb,var(--glow) 60%,transparent)}
+.st>a.one{display:block;text-decoration:none;font-size:13px;padding:5px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st>a.one.cur{background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:700}
+.track{position:absolute;left:0;right:0;bottom:-9px;height:3px;background:var(--line);border-radius:2px}
+.track i{position:absolute;top:-4px;width:11px;height:11px;border-radius:50%;background:var(--glow);box-shadow:0 0 10px var(--glow);transition:left .45s cubic-bezier(.3,1.4,.5,1)}
+@media(max-width:820px){.rail{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto!important}.rail.r5{grid-template-columns:repeat(5,minmax(0,1fr))!important}.st:not(.cur) .lbl{display:none}.top{grid-template-columns:minmax(0,1fr);gap:6px;padding:6px 8px}.goal{padding:5px 8px}.goal>a{width:34px;height:34px}.goal .flag{width:34px;height:24px}.rail,.rail.r5{gap:4px}.pg{gap:3px}.pg a{width:28px;height:28px}.st h3 .lbl{font-size:12px}}
+</style>
+<section id="country" class="view">
+  <header class="top">
+    <div class="goal"><a href="#home" aria-label="Home 首頁"><svg class="i"><use href="#house"/></svg></a><i class="flag" id="cFlag"></i><strong id="cName" translate="no"></strong>
+      <div class="tg"><button data-lg="en">EN</button><button data-lg="zh">中文</button><button data-tr id="cTr"><svg class="i" style="width:14px;height:14px;vertical-align:-2px"><use href="#globe"/></svg> <span></span></button><button class="auth" data-auth></button></div></div>
+    <nav class="rail" id="rail"></nav>
+  </header>
+<style>
+.work{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;padding:12px clamp(10px,2vw,24px);overflow:hidden;background:var(--bg)}
+.work:fullscreen{background:var(--bg)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.ph{display:flex;align-items:center;gap:12px}
+.ph .big{width:52px;height:52px;border-radius:14px;background:var(--gold);color:var(--bg);display:grid;place-items:center;flex:none}
+.ph .big svg{width:30px;height:30px}
+.ph h2{margin:0;font-size:clamp(19px,2.4vw,28px);line-height:1.15}
+.ph h2 small{display:block;font-size:.55em;color:var(--gold);font-weight:800}
+.fs{margin-left:auto;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.flow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;counter-reset:s}
+.flow button{position:relative;text-align:left;padding:10px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);display:flex;flex-direction:column;gap:4px;min-height:44px}
+.flow button::before{counter-increment:s;content:counter(s);font-weight:800;font-size:22px;color:var(--gold);line-height:1}
+.flow button:not(:last-child)::after{content:"";position:absolute;right:-8px;top:22px;width:8px;height:2px;background:var(--gold)}
+.flow button.cur{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 25%,transparent)}
+.flow b{font-size:14px}
+.step{flex:1;border-radius:14px;background:var(--bg);padding:14px;display:grid;align-content:center;gap:6px;overflow:auto}
+.step strong{font-size:clamp(17px,2vw,22px)}.step p{margin:0;color:var(--mute)}
+.chains{display:flex;gap:6px;flex-wrap:wrap}
+.chains span{font-size:13px;padding:3px 9px;border-radius:99px;color:#fff;font-weight:600}
+.say{border-radius:18px;background:#fff;color:#111;padding:16px;text-align:center;border:3px dashed var(--gold)}
+.say small{display:block;font-size:13px;color:#555;margin-bottom:4px}
+.say strong{display:block;font:900 clamp(24px,3.6vw,40px)/1.15 "Noto Sans TC",sans-serif}
+.say em{display:block;font-style:normal;color:#555;margin-top:4px;font-size:14px}
+.say button{margin-top:8px;padding:8px 14px;border-radius:99px;background:#111;color:#fff;font-size:13px;min-height:40px}
+.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.keys div{border-radius:12px;padding:10px;background:var(--bg);border-left:3px solid var(--gold)}
+.keys strong{display:block;font-size:20px;color:var(--gold);line-height:1.1}
+.keys span{font-size:13px;color:var(--mute)}
+.pager{display:flex;gap:8px;margin-top:auto}
+.pager a{flex:1;text-decoration:none;text-align:center;padding:10px;border-radius:12px;border:1px solid var(--line);font-size:13px;min-height:44px}
+.chart{display:flex;flex-direction:column;gap:10px;flex:1;justify-content:center;overflow:auto}
+.hb{display:grid;grid-template-columns:minmax(6em,9em) minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:14px}
+.hb div{height:26px;border-radius:8px;background:var(--line);overflow:hidden}
+.hb div i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 60%,#000),var(--gold));width:0;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.hb b{text-align:right;font-variant-numeric:tabular-nums}
+.hb.na b{color:var(--mute);font-weight:500}
+.est{font-size:13px;color:var(--mute);margin:0}
+.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex:1;align-content:center}
+.topics div{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;padding:12px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.topics div svg{grid-row:span 2;width:28px;height:28px;color:var(--gold)}
+.topics b{font-size:15px;line-height:1.25}
+.topics span{font-size:12px;color:var(--mute)}
+@media(max-width:820px){.work{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:8px}.panel{padding:10px;gap:8px}.flow button{padding:6px}.flow b{font-size:12px}.flow button::before{font-size:18px}.ph .big{width:42px;height:42px}.say{padding:10px}.work .side .pager{display:none}.keys{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.keys div{padding:6px}.keys strong{font-size:15px}.keys span{font-size:11px}.topics{grid-template-columns:minmax(0,1fr);gap:5px}.topics div{padding:8px}.hb{grid-template-columns:6.5em minmax(0,1fr) 4.4em;font-size:13px;gap:6px}.hb div{height:20px}}
+@media(max-width:820px) and (orientation:landscape){.work{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:none}}
+</style>
+  <main class="work" id="work">
+    <div class="panel" id="mainP"></div>
+    <div class="panel side" id="sideP"></div>
+  </main>
+<style>
+.rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px clamp(10px,2vw,24px) 10px;border-top:1px solid var(--line);background:var(--card);position:relative}
+.rows>button{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);font-size:13px;min-height:44px;text-align:left;width:100%}
+.rows>button b{width:22px;height:22px;border-radius:6px;background:var(--gold);color:var(--bg);display:grid;place-items:center;flex:none}
+.rows>button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rows>button i{margin-left:auto;font-style:normal;color:var(--gold)}
+.drawer{position:absolute;left:clamp(10px,2vw,24px);right:clamp(10px,2vw,24px);bottom:calc(100% + 6px);background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:14px;box-shadow:0 -10px 40px #0006;display:none;max-height:55dvh;overflow:auto;z-index:5}
+.drawer.on{display:block}
+.drawer h4{margin:0 0 6px;font-size:15px}
+.drawer p,.drawer li{font-size:14px;color:var(--mute);margin:4px 0}
+.drawer a{color:var(--gold)}
+.fstrip{display:flex;flex-wrap:wrap;gap:6px}
+.fstrip a{display:flex;align-items:center;gap:6px;text-decoration:none;padding:6px 10px;border-radius:99px;border:1px solid var(--line);font-size:13px;color:var(--ink)}
+@media(max-width:820px){.rows{gap:4px;padding:6px 8px}.rows>button{padding:6px;gap:5px}}
+</style>
+  <footer class="rows">
+    <button data-d="c1"><b>1</b><span id="r1"></span><i>▸</i></button>
+    <button data-d="c2"><b>2</b><span id="r2"></span><i>▸</i></button>
+    <button data-d="c3"><b>3</b><span id="r3"></span><i>▸</i></button>
+    <div class="drawer" id="c1"></div>
+    <div class="drawer" id="c2"><div class="fstrip" id="fstrip"></div></div>
+    <div class="drawer" id="c3"></div>
+  </footer>
+</section>
+
+<!-- ============ PEOPLE ============ -->
+<style>
+.pwork{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;padding:12px clamp(10px,2vw,24px);overflow:hidden}
+.pwork:fullscreen{background:var(--bg)}
+.big2{font-size:clamp(44px,8vw,96px);font-weight:800;line-height:1;color:var(--gold)}
+.eq{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px}
+.eq span{padding:10px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.eq span b{display:block;font-size:24px}
+@media(max-width:820px){.pwork{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:8px}}
+</style>
+<section id="people" class="view">
+  <header class="top">
+    <div class="goal" style="grid-template-columns:auto 1fr"><a href="#home" aria-label="Home 首頁"><svg class="i"><use href="#house"/></svg></a><strong>How many foreigners are in Taiwan right now? 現在有多少外國人在台灣？</strong></div>
+    <nav class="rail r5" id="prail"></nav>
+  </header>
+  <main class="pwork" id="pwork">
+    <div class="panel">
+      <div class="ph"><span class="big"><svg class="i"><use href="#users"/></svg></span><h2 id="qT"></h2><button class="fs" data-fs="pwork" aria-label="Full screen"><svg class="i"><use href="#full"/></svg></button></div>
+      <div class="chart" id="qChart"></div>
+      <p class="est" id="qNote"></p>
+    </div>
+    <div class="panel"><div class="keys" id="qKeys"></div><div class="pager" id="qPager"></div></div>
+  </main>
+  <footer class="rows">
+    <button data-d="p1"><b>1</b><span>Update schedule 更新時間</span><i>▸</i></button>
+    <button data-d="p2"><b>2</b><span>How we count 怎麼算</span><i>▸</i></button>
+    <button data-d="p3"><b>3</b><span>Sources 資料來源</span><i>▸</i></button>
+    <div class="drawer" id="p1"><h4>Refresh every month 每月更新</h4><ul>
+      <li>Residents by nationality · National Immigration Agency, monthly 移民署外僑居留（月）</li>
+      <li>Migrant workers by nationality · Ministry of Labor, monthly 勞動部移工（月）</li>
+      <li>Visitor arrivals by country · Tourism Administration, monthly 觀光署來台旅客（月）</li>
+      <li>International students · Ministry of Education, yearly 教育部境外生（年）</li></ul></div>
+    <div class="drawer" id="p2"><h4>Foreigners in Taiwan on one day 單日在台人數</h4>
+      <p>Residents 1.03M + visitors on the island (8.57M visits × 6.95 nights ÷ 365 ≈ 163K) ≈ 1.19M.</p>
+      <p>Estimate. Residents exclude Mainland China, Hong Kong and Macau; visitors include them. 估算值：居留不含陸港澳，訪客含。</p></div>
+    <div class="drawer" id="p3"><h4>Sources 來源</h4><ul class="srcs"></ul></div>
+  </footer>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i),use=n=>`<svg class="i"><use href="#${n}"/></svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SRC=[['內政部 · residents end of 2025','https://www.moi.gov.tw/News_Content.aspx?n=2905&s=338189'],['自由時報 · migrant workers Mar 2026','https://ec.ltn.com.tw/article/paper/1752374'],['經濟日報 · students 2025–26','https://money.udn.com/money/story/7307/9588285'],['關鍵評論網 · students by country 2024–25','https://www.thenewslens.com/article/248669'],['遠見 · visitors by country 2025','https://city.gvm.com.tw/article/129097'],['聯合報 · visitors 2025, nights stayed','https://udn.com/news/story/7266/9668089'],['民報 · store counts Jun 2026','https://www.peoplenews.tw/?p=68007'],['FTV News · ibon tourist info','https://english.ftvnews.com.tw/news/2026113W09EA']];
+document.querySelectorAll('.srcs').forEach(u=>u.innerHTML=SRC.map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join(''));
+
+/* ---------- services (en, zh) ---------- */
+const A4=['g7','fm','hl','ok'];
+const CH={g7:['7‑ELEVEN','var(--g7)'],fm:['FamilyMart','var(--fm)'],hl:['Hi‑Life','var(--hl)'],ok:['OKmart','var(--ok)']};
+const S={
+ atm:{ic:'atm',t:['Cash','提款'],ch:A4,st:[['Find the ATM','找提款機','Usually near the door. Most take foreign cards.','通常在門口附近，多數接受外國卡。'],['Pick your language','選語言','Look for the language button on the first screen.','第一個畫面找語言按鈕。'],['Card · PIN','插卡、密碼','Your own bank sets any overseas fee.','跨國手續費由你的銀行決定。'],['Take cash + card','取現金與卡','Notes come in NT$100 and NT$1,000.','鈔票為 100 元與 1,000 元。']],say:['請問提款機在哪裡？','Where is the ATM?'],k:[['24h','most ATMs','多數全天'],['NT$','Taiwan dollar','新台幣'],['Fee','set by your bank','銀行決定'],['Card','take it back','記得取卡']]},
+ bills:{ic:'bill',t:['Pay bills','繳費'],ch:A4,st:[['Bring the bill','帶帳單','Phone, water, power, fines… it needs a barcode.','電話、水電、罰單……要有條碼。'],['Go to counter','到櫃台','Hand the bill to the clerk.','把帳單交給店員。'],['Pay','付款','Cash is safest; some bills allow card or mobile pay.','付現最保險，部分帳單可刷卡或行動支付。'],['Keep receipt','留收據','Your proof of payment.','這是繳費證明。']],say:['我要繳費','I want to pay this bill'],k:[['0','apps needed','不用 App'],['Barcode','on the bill','帳單條碼'],['Receipt','keep it','收據留著'],['Cash','always OK','現金都收']]},
+ topup:{ic:'card',t:['Top up card','儲值'],ch:A4,st:[['Hand over card','交出卡片','EasyCard or iPass for MRT, bus and shops.','悠遊卡或一卡通，可搭捷運、公車、購物。'],['Say the amount','說金額','Usually in steps of NT$100.','通常以 100 元為單位。'],['Pay cash','付現金','Top-ups are normally cash only.','儲值通常只收現金。'],['Check balance','看餘額','On the reader and the receipt.','感應機和收據都會顯示。']],say:['我要儲值 500 元','Top up NT$500, please'],k:[['NT$100','usual step','單位'],['Cash','for top-ups','付現'],['MRT·Bus','where it works','捷運公車'],['New card','at the counter','櫃台可買']]},
+ tickets:{ic:'ticket',t:['Train tickets','車票'],ch:['g7','fm','hl'],st:[['Use the kiosk','用機台','ibon at 7‑ELEVEN, FamiPort at FamilyMart.','7‑ELEVEN 用 ibon，全家用 FamiPort。'],['Pick train · date','選車次日期','Rail, high-speed rail, buses, concerts.','台鐵、高鐵、客運、演唱會。'],['Print the slip','印單據','The slip has a short time limit.','單據有付款時限。'],['Pay at counter','櫃台付款','Then you get the ticket.','付款後拿到車票。']],say:['我要付這張單','I want to pay for this slip'],k:[['ibon','7‑ELEVEN','小七'],['FamiPort','FamilyMart','全家'],['Slip','pay soon','盡快付'],['Ticket','from counter','櫃台取']]},
+ wifi:{ic:'wifi',t:['SIM · Wi‑Fi','網路'],ch:['g7'],st:[['Open ibon','開 ibon','Look for the travel or rental menu.','找旅遊或租借選單。'],['Pick a plan','選方案','Wi‑Fi device or data, by days.','分享器或上網方案，按天數選。'],['Pay','付款','Card or mobile pay often OK.','常可刷卡或行動支付。'],['Pick up','取機','Collect at the counter; note the return date.','櫃台取機，記得歸還日期。']],say:['我要租網路','I want to rent Wi‑Fi'],k:[['ibon','start here','從這開始'],['Days','choose length','選天數'],['Return','by the date','準時還'],['Card','often OK','可刷卡']]},
+ pickup:{ic:'box',t:['Pick up parcel','取貨'],ch:A4,st:[['Wait for SMS','等簡訊','A message tells you it arrived.','包裹到店會收到簡訊。'],['Tell name','說姓名','The name on the order.','訂單上的姓名。'],['Phone last 3','手機末三碼','Staff find the parcel with it.','店員用末三碼找包裹。'],['Sign · go','簽收','Pay first if cash on delivery.','貨到付款要先付錢。']],say:['我要取貨，手機末三碼是 ___','Parcel pickup, last 3 digits of my phone: ___'],k:[['3','phone digits','末三碼'],['SMS','arrival notice','到貨簡訊'],['ID','may be asked','可能要證件'],['Days','limit in SMS','看簡訊期限']]},
+ send:{ic:'send',t:['Send parcel','寄件'],ch:A4,st:[['Make an order','建寄件單','In the chain app or on the kiosk.','用超商 App 或機台。'],['Get the code','拿代碼','A number or barcode.','一組號碼或條碼。'],['Pack · counter','包好到櫃台','Staff weigh and label it.','店員秤重貼單。'],['Pay · keep slip','付款留單','Track it with the slip.','用單號查進度。']],say:['我要寄包裹','I want to send a parcel'],k:[['Store→Store','cheapest','最便宜'],['Code','app or kiosk','App 或機台'],['Slip','tracking','查件'],['Domestic','in Taiwan','國內寄送']]},
+ print:{ic:'print',t:['Print · copy','列印'],ch:A4,st:[['Upload file','上傳檔案','Chain website or app gives a code.','上傳後拿到取件碼。'],['Enter code','輸入代碼','On ibon or FamiPort.','在 ibon 或 FamiPort 輸入。'],['Print','列印','Black-and-white or colour.','黑白或彩色。'],['Pay at counter','櫃台付款','Copier is self-service too.','影印機也能自助。']],say:['我要列印','I want to print'],k:[['Code','from upload','取件碼'],['A4','standard','標準尺寸'],['Colour','costs more','彩色較貴'],['USB','some machines','部分機台']]},
+ tour:{ic:'info',t:['Travel info','旅遊資訊'],ch:['g7'],st:[['Open ibon','開 ibon','Tourist info in Chinese, English, Japanese.','提供中、英、日文旅遊資訊。'],['Pick a city','選城市','Food, stays, transport nearby.','附近美食、住宿、交通。'],['Scan QR','掃 QR','Take it on your phone.','帶到手機上。'],['Go','出發','Ask staff if lost.','迷路就問店員。']],say:['請問這個地方怎麼去？','How do I get to this place?'],k:[['3','languages','種語言'],['QR','to phone','到手機'],['Nov 2026','new','新服務'],['Free','no cost','免費']]},
+ daily:{ic:'cup',t:['Food · rest','吃喝休息'],ch:A4,st:[['Hot food','熱食','Ask staff to heat a meal.','請店員加熱餐點。'],['Coffee','咖啡','Order at the counter.','在櫃台點。'],['Seats','座位','Many stores have seats.','很多門市有座位。'],['Toilet','廁所','Not every store; ask.','不是每家都有，先問。']],say:['可以幫我加熱嗎？','Can you heat this, please?'],k:[['24h','open','全天'],['Heat','free','免費加熱'],['Seats','many stores','多數有'],['Toilet','ask first','先問']]}
+};
+const LIVE=['bills','topup','pickup','send','atm','print','daily'],VISIT=['wifi','tour','topup','tickets','atm','daily'];
+
+/* ---------- countries ----------
+ k, en name, zh name, native name, google lang, default page lang, main (l/v), flag,
+ numbers [[en,zh,value|null]], note, topics [[en,zh,type]] */
+const T=(e,z,t)=>[e,z,t||'v'];
+const C=[
+ ['id','Indonesia','印尼','Indonesia','id','en','l','linear-gradient(#ce1126 50%,#fff 50%)',[['Migrant workers','移工',326000],['Students','留學生',16212],['Visitors / yr','年訪客',null]],'Largest group of migrant workers in Taiwan (37.3%); about 7 in 10 care workers are Indonesian.','在台移工最多（37.3%），約七成看護工來自印尼。',[T('Send money home: which counters work','匯錢回家：哪裡辦','a'),T('Top up your phone at the store','手機儲值'),T('Halal food: how to read the labels','清真食物怎麼看標示','a'),T('Day off: errands in 30 minutes','放假 30 分鐘辦完雜事'),T('Paying bills for your employer\'s home','幫雇主家繳費','a'),T('Pick up parcels from home','收家鄉寄來的包裹')]],
+ ['vn','Vietnam','越南','Việt Nam','vi','en','l','radial-gradient(circle,#ffcd00 22%,#da251d 24%)',[['Migrant workers','移工',294000],['Students','留學生',39695],['Visitors / yr','年訪客',363000]],'Second-largest worker group (33.7%) and the largest student group (about 3 in 10).','移工第二多（33.7%），也是最大留學生來源（約三成）。',[T('Payday: ATM steps for factory workers','發薪日提款步驟'),T('Students: print homework at ibon','學生：用 ibon 印作業','a'),T('Night shift: hot food at 3 a.m.','夜班：凌晨三點吃什麼'),T('Send money home safely','安全匯錢回家','a'),T('Sell second-hand: store-to-store shipping','二手買賣：店到店寄件','a'),T('Top up EasyCard for the commute','通勤悠遊卡儲值')]],
+ ['ph','Philippines','菲律賓','Pilipinas','tl','en','l','linear-gradient(#0038a8 50%,#ce1126 50%)',[['Migrant workers','移工',null],['Students','留學生',4458],['Visitors / yr','年訪客',501000]],'Visitors back to 123% of 2019; one of the four migrant-worker source countries.','訪客已回到 2019 年的 123%，也是四大移工來源國之一。',[T('Phone load: top up in 1 minute','1 分鐘手機儲值'),T('Send money home','匯錢回家','a'),T('Pay bills in English: show this card','用英文繳費：給店員看這張卡'),T('First trip to Taiwan: 6 store must-dos','第一次來台：超商 6 件事','a'),T('Train tickets without Chinese','不會中文也能買車票'),T('Pick up online orders','網購取貨')]],
+ ['th','Thailand','泰國','ประเทศไทย','th','en','v','linear-gradient(#a51931 16%,#f4f5f8 16% 33%,#2d2a4a 33% 67%,#f4f5f8 67% 84%,#a51931 84%)',[['Migrant workers','移工',null],['Students','留學生',4765],['Visitors / yr','年訪客',327000]],'Both a visitor market and one of the four migrant-worker source countries.','既是觀光客源，也是四大移工來源國之一。',[T('Store snacks Thai visitors bring home','泰國人必買超商零食'),T('Wi‑Fi on day one','第一天就有網路','a'),T('Construction & factory workers: payday ATM','工地與工廠：發薪日提款'),T('EasyCard: MRT and bus in one card','悠遊卡一卡搭捷運公車'),T('Send money home','匯錢回家','a'),T('Late-night hot food','深夜熱食')]],
+ ['jp','Japan','日本','日本','ja','en','v','radial-gradient(circle,#bc002d 28%,#fff 30%)',[['Visitors / yr','年訪客',1146000],['Students','留學生',8779],['Residents','居留',null]],'Largest visitor market: 17.3% of all visits in 2025.','最大觀光客源，2025 年占全部訪客 17.3%。',[T('ibon tourist info in Japanese','ibon 日文旅遊資訊','a'),T('High-speed rail tickets at the store','超商買高鐵票'),T('Japanese cards at Taiwan ATMs','日本卡在台提款','a'),T('Store snacks to bring home','帶回家的超商零食'),T('EasyCard vs your Suica habits','悠遊卡和 Suica 差在哪','a'),T('Late-night food after a show','看完表演的宵夜')]],
+ ['kr','Korea','韓國','대한민국','ko','en','v','radial-gradient(circle,#cd2e3a 18%,#0047a0 20% 26%,#fff 28%)',[['Visitors / yr','年訪客',803000],['Students','留學生',null],['Residents','居留',null]],'Third-largest visitor market; figures reported between 0.80M and 1.02M for 2025.','第三大觀光客源，2025 年數字介於 80 萬至 102 萬之間。',[T('Store snacks Koreans buy most','韓國人最愛買的超商零食'),T('Concert tickets via ibon','用 ibon 買演唱會票','a'),T('Wi‑Fi rental on arrival','落地就租網路'),T('EasyCard for MRT','捷運悠遊卡'),T('Korean cards at Taiwan ATMs','韓國卡在台提款','a'),T('Late-night food','深夜吃什麼')]],
+ ['hk','Hong Kong · Macau','香港・澳門','香港・澳門','zh-TW','zh','v','radial-gradient(circle,#fff 22%,#de2910 24%)',[['Visitors / yr','年訪客',974000],['Students','留學生',6874],['Residents','居留',null]],'Second-largest visitor market; short, frequent trips.','第二大觀光客源，短程高頻。',[T('Same Chinese, different words: store terms','同樣中文不同說法：超商用語','a'),T('High-speed rail tickets at the store','超商買高鐵票'),T('EasyCard vs Octopus','悠遊卡和八達通','a'),T('Store-to-store pickup for online buys','網購店到店取貨'),T('Snacks to bring home','帶回香港的零食'),T('Students: print and pay bills','學生：列印繳費')]],
+ ['cn','Mainland China','中國大陸','中国大陆','zh-CN','zh','v','linear-gradient(#de2910,#de2910)',[['Visitors / yr','年訪客',533000],['Students','留學生',3489],['Residents','居留',null]],'Visitor numbers have not returned to earlier levels.','訪客人數尚未回到過去水準。',[T('Which payment methods work at stores?','超商能用哪些支付？','a'),T('Simplified vs traditional: store words','簡繁用語對照','a'),T('High-speed rail tickets','高鐵票'),T('EasyCard on the MRT','捷運悠遊卡'),T('Snacks to bring home','伴手禮零食'),T('Wi‑Fi and SIM','網路與 SIM 卡')]],
+ ['my','Malaysia','馬來西亞','Malaysia','ms','zh','l','repeating-linear-gradient(#cc0001 0 2.9px,#fff 2.9px 5.7px)',[['Students','留學生',9686],['Visitors / yr','年訪客',305000],['Residents','居留',null]],'About 7 in 10 Malaysian students come as overseas Chinese students.','約七成馬來西亞學生以僑生身分來台。',[T('Students: first week store checklist','新生第一週超商清單','a'),T('Halal food at the store','超商清真食物','a'),T('Print and pay at ibon','ibon 列印繳費'),T('Pick up online orders','網購取貨'),T('Top up EasyCard','悠遊卡儲值'),T('Send parcels to classmates','寄包裹給同學')]],
+ ['sg','Singapore','新加坡','Singapore','en','en','v','linear-gradient(#ef3340 50%,#fff 50%)',[['Visitors / yr','年訪客',314000],['Students','留學生',null],['Residents','居留',null]],'High-spending visitor market.','高消費觀光客源。',[T('Taiwan store vs Singapore store','台灣超商和新加坡差在哪','a'),T('High-speed rail tickets at ibon','ibon 買高鐵票'),T('EasyCard for MRT','捷運悠遊卡'),T('Snacks to bring home','帶回家的零食'),T('Wi‑Fi on day one','第一天上網'),T('Late-night food','宵夜')]],
+ ['us','USA','美國','USA','en','en','v','linear-gradient(90deg,#3c3b6e 40%,transparent 40%),repeating-linear-gradient(#b22234 0 1.5px,#fff 1.5px 3px)',[['Visitors / yr','年訪客',560000],['Students','留學生',3985],['Residents','居留',null]],'Stays longest and spends most per day (about US$243).','停留最久、每日花費最高（約 243 美元）。',[T('How to use a 7‑Eleven in Taiwan','台灣 7‑ELEVEN 怎麼用','a'),T('US cards at Taiwan ATMs: fees','美國卡在台提款手續費','a'),T('SIM and Wi‑Fi on day one','第一天 SIM 與網路'),T('High-speed rail tickets','高鐵票'),T('Pay bills like a local','像當地人一樣繳費'),T('Hot food you heat at the counter','櫃台幫你加熱')]],
+ ['in','India','印度','भारत','hi','en','l','linear-gradient(#ff9933 33%,#fff 33% 67%,#138808 67%)',[['New workers (pilot)','新移工（試辦）',1000],['Students','留學生',null],['Visitors / yr','年訪客',null]],'A pilot of about 1,000 workers, mostly in manufacturing, is planned from 2026.','2026 年起規劃試辦約 1,000 名移工，以製造業為主。',[T('First week in Taiwan: store checklist','來台第一週超商清單','a'),T('Vegetarian food at the store','超商素食','a'),T('Send money home','匯錢回家'),T('SIM and phone top-up','SIM 卡與儲值'),T('Payday ATM steps','發薪日提款'),T('Pay bills in English','用英文繳費')]],
+ ['mm','Myanmar','緬甸','မြန်မာ','my','zh','l','linear-gradient(#fecb00 33%,#34b233 33% 67%,#ea2839 67%)',[['Students','留學生',2973],['Residents','居留',null],['Visitors / yr','年訪客',null]],'A growing student group.','留學生人數持續增加。',[T('Students: first week store checklist','新生第一週超商清單','a'),T('Print and pay at ibon','ibon 列印繳費'),T('Part-time payday ATM','打工發薪提款'),T('Top up EasyCard','悠遊卡儲值'),T('Pick up online orders','網購取貨'),T('Send money home','匯錢回家','a')]],
+ ['de','Germany','德國','Deutschland','de','en','v','linear-gradient(#000 33%,#dd0000 33% 67%,#ffce00 67%)',[['Visitors / yr','年訪客',null],['Residents','居留',null],['Students','留學生',null]],'Part of the European market, which grew strongly in 2025.','屬於 2025 年成長強勁的歐洲客群。',[T('Taiwan stores vs German shops','台灣超商和德國商店差在哪','a'),T('Cards at Taiwan ATMs','歐洲卡在台提款','a'),T('Rail tickets at the store','超商買火車票'),T('Wi‑Fi on day one','第一天上網'),T('EasyCard','悠遊卡'),T('Late-night food','宵夜')]],
+ ['fr','France','法國','France','fr','en','v','linear-gradient(90deg,#0055a4 33%,#fff 33% 67%,#ef4135 67%)',[['Visitors / yr','年訪客',null],['Residents','居留',null],['Students','留學生',null]],'Part of the European market, which grew strongly in 2025.','屬於 2025 年成長強勁的歐洲客群。',[T('Store coffee in Taiwan','台灣超商咖啡','a'),T('Cards at Taiwan ATMs','歐洲卡在台提款','a'),T('Rail tickets at the store','超商買火車票'),T('Wi‑Fi on day one','第一天上網'),T('EasyCard','悠遊卡'),T('Late-night food','宵夜')]],
+ ['es','Spain','西班牙','España','es','en','v','linear-gradient(#aa151b 25%,#f1bf00 25% 75%,#aa151b 75%)',[['Visitors / yr','年訪客',null],['Residents','居留',null],['Students','留學生',null]],'Part of the European market, which grew strongly in 2025.','屬於 2025 年成長強勁的歐洲客群。',[T('Dinner at 10 p.m.: store food','晚上十點的超商晚餐','a'),T('Cards at Taiwan ATMs','歐洲卡在台提款','a'),T('Rail tickets at the store','超商買火車票'),T('Wi‑Fi on day one','第一天上網'),T('EasyCard','悠遊卡'),T('Late-night food','宵夜')]]
+].map(c=>({k:c[0],en:c[1],zh:c[2],nat:c[3],gl:c[4],dl:c[5],main:c[6],fl:c[7],nums:c[8],nEn:c[9],nZh:c[10],tp:c[11]}));
+const CK=Object.fromEntries(C.map(c=>[c.k,c]));
+
+/* ---------- language ---------- */
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let L='en';
+const tx=(en,zh)=>L==='zh'?zh:en;
+function fmt(n){if(n==null)return '—';if(L==='zh')return n>=10000?(+(n/10000).toFixed(1))+'萬':n.toLocaleString();return n>=1e6?(+(n/1e6).toFixed(2))+'M':n>=10000?Math.round(n/1000)+'K':n.toLocaleString()}
+function translate(gl){
+  const on=gl&&!['en','zh-TW','zh-CN'].includes(gl);
+  try{document.cookie='googtrans='+(on?'/auto/'+gl:'')+';path=/'+(on?'':';max-age=0')}catch(e){}
+  if(window.__gtOn){location.reload();return}
+  if(!on)return;
+  window.__gte=()=>{window.__gtOn=1;new google.translate.TranslateElement({pageLanguage:'auto',autoDisplay:false},'gt')};
+  const s=document.createElement('script');s.src='https://translate.google.com/translate_a/element.js?cb=__gte';
+  s.onerror=()=>{const b=$('cTr');if(b)b.querySelector('span').textContent=tx('works on the live site','上線後可用')};
+  document.head.appendChild(s);
+}
+
+/* ---------- home ---------- */
+$('flags').innerHTML=C.map(c=>`<a href="#${c.k}" translate="no"><i class="flag" style="background:${c.fl}"></i><b>${esc(c.nat)}</b><small><em>${c.dl==='zh'?'中文':'EN'}</em>${esc(c.en)} · ${esc(c.zh)}</small></a>`).join('');
+$('fstrip').innerHTML=C.map(c=>`<a href="#${c.k}" translate="no"><i class="flag" style="background:${c.fl}"></i>${esc(c.nat)}</a>`).join('');
+
+/* ---------- country page ---------- */
+let cc,sec,item,stepI=0;
+function secs(c){const s=[['n','chart',['Who is here','人數'],null],['l','key',['Living','長住'],LIVE],['v','plane',['Visiting','觀光'],VISIT],['t','spark',['Questions','常見問題'],null]];return c.main==='v'?[s[0],s[2],s[1],s[3]]:s}
+function href(s,i){return `#${cc.k}-${s}${i?'-'+i:''}`}
+function drawRail(){
+  const ss=secs(cc),si=ss.findIndex(s=>s[0]===sec);
+  $('rail').innerHTML=ss.map((s,j)=>`<div class="st${j===si?' cur':''}"><h3><b>${j+1}</b><span class="lbl">${tx(...s[2])}</span>${s[3]?`<span class="prog">${s[3].filter(id=>P_.done[`${cc.k}-${s[0]}-${id}`]).length||''}</span>`:''}</h3>${s[3]?`<div class="pg">${s[3].map(id=>`<a href="${href(s[0],id)}" class="${s[0]===sec&&id===item?'cur':''}${P_.done[`${cc.k}-${s[0]}-${id}`]?' ok':''}" title="${esc(tx(...S[id].t))}" aria-label="${esc(tx(...S[id].t))}">${use(S[id].ic)}</a>`).join('')}</div>`:`<div class="pg"><a href="${href(s[0])}" class="${j===si?'cur':''}" aria-label="${esc(tx(...s[2]))}">${use(s[1])}</a></div>`}</div>`).join('')+`<div class="track"><i style="left:calc(${(si+.5)/4*100}% - 5px)"></i></div>`;
+}
+function pager(){
+  const flat=[];secs(cc).forEach(s=>s[3]?s[3].forEach(id=>flat.push([s[0],id])):flat.push([s[0],null]));
+  const i=flat.findIndex(f=>f[0]===sec&&f[1]===item),p=flat[(i-1+flat.length)%flat.length],n=flat[(i+1)%flat.length];
+  const lab=f=>f[1]?tx(...S[f[1]].t):tx(...secs(cc).find(s=>s[0]===f[0])[2]);
+  return `<div class="pager"><a href="${href(p[0],p[1])}">← ${esc(lab(p))}</a><a href="${href(n[0],n[1])}">${esc(lab(n))} →</a></div>`;
+}
+const fsBtn=`<button class="fs" data-fs="work" aria-label="Full screen">${use('full')}</button>`;
+function drawStep(){const s=S[item].st[stepI];[...$('flow').children].forEach((b,k)=>b.classList.toggle('cur',k===stepI));$('step').innerHTML=`<strong>${esc(tx(s[0],s[1]))}</strong><p>${esc(tx(s[2],s[3]))}</p>`}
+function drawCountry(){
+  document.documentElement.lang=L==='zh'?'zh-Hant':'en';
+  $('cFlag').style.background=cc.fl;$('cName').textContent=cc.nat===tx(cc.en,cc.zh)?cc.nat:`${cc.nat} · ${tx(cc.en,cc.zh)}`;
+  document.querySelectorAll('[data-lg]').forEach(b=>b.classList.toggle('cur',b.dataset.lg===L));
+  const tr=$('cTr');tr.style.display=['en','zh-TW','zh-CN'].includes(cc.gl)?'none':'';tr.querySelector('span').textContent=cc.nat;
+  drawRail();
+  const m=$('mainP'),sd=$('sideP');
+  if(sec==='n'){
+    const mx=Math.max(1,...cc.nums.map(n=>n[2]||0));
+    m.innerHTML=`<div class="ph"><span class="big">${use('chart')}</span><h2>${esc(tx(`People from ${cc.en} in Taiwan`,`在台灣的${cc.zh}人`))}<small>${esc(tx(cc.nEn,cc.nZh))}</small></h2>${fsBtn}</div><div class="chart">${cc.nums.map(n=>`<div class="hb${n[2]==null?' na':''}"><span>${esc(tx(n[0],n[1]))}</span><div><i data-w="${(n[2]||0)/mx*100}"></i></div><b>${n[2]==null?tx('coming','待補'):fmt(n[2])}</b></div>`).join('')}</div><p class="est">${esc(tx('— = monthly government data, connecting after launch.','— ＝ 政府每月資料，上線後接入。'))}</p>`;
+    requestAnimationFrame(()=>m.querySelectorAll('.hb i').forEach(e=>e.style.width=e.dataset.w+'%'));
+    const tot=cc.nums.find(n=>n[2]!=null);
+    sd.innerHTML=`<div class="keys"><div><strong>${tot?fmt(tot[2]):'—'}</strong><span>${esc(tot?tx(tot[0],tot[1]):'')}</span></div><div><strong>${cc.main==='l'?tx('Living','長住'):tx('Visiting','觀光')}</strong><span>${esc(tx('most people here are','多數人是'))}</span></div><div><strong>${cc.dl==='zh'?'中文':'EN'}</strong><span>${esc(tx('page opens in','預設語言'))}</span></div><div><strong>${esc(cc.nat)}</strong><span>${esc(tx('one tap to translate','一鍵翻譯'))}</span></div></div>${pager()}`;
+  }else if(sec==='t'){
+    m.innerHTML=`<div class="ph"><span class="big">${use('spark')}</span><h2>${esc(tx(`What people from ${cc.en} ask`,`${cc.zh}人最常問`))}<small>${esc(tx('Short videos and articles, one per question','每個問題一支短片、一篇文章'))}</small></h2>${fsBtn}</div><div class="topics">${cc.tp.map((t,ti)=>`<div><button class="star${P_.saved.includes(cc.k+'-t-'+ti)?' on':''}" data-star="${cc.k}-t-${ti}" aria-label="${esc(tx('Save','收藏'))}">★</button>${use(t[2]==='a'?'pen':'play')}<b>${esc(tx(t[0],t[1]))}</b><span>${t[2]==='a'?tx('Article','文章'):tx('Short video','短影片')}</span></div>`).join('')}</div>`;
+    const na=cc.tp.filter(t=>t[2]==='a').length;
+    sd.innerHTML=`<div class="keys"><div><strong>${cc.tp.length}</strong><span>${esc(tx('questions','個問題'))}</span></div><div><strong>${cc.tp.length-na}</strong><span>${esc(tx('short videos','支短片'))}</span></div><div><strong>${na}</strong><span>${esc(tx('articles','篇文章'))}</span></div><div><strong>${cc.tp.filter((t,ti)=>P_.saved.includes(cc.k+'-t-'+ti)).length}</strong><span>${esc(tx('saved by you','你的收藏'))}</span></div></div><form class="ask" id="ask"><textarea id="askT" maxlength="500" placeholder="${esc(tx('Ask your own question about stores in Taiwan','問你自己的超商問題'))}"></textarea><button>${esc(tx('Send','送出'))}</button><small id="askS">${esc(user?tx('We reply with a short video or article.','我們會用短片或文章回答。'):tx('Sign in with Google to send.','用 Google 登入後即可送出。'))}</small></form>${pager()}`;
+  }else{
+    const it=S[item];
+    m.innerHTML=`<div class="ph"><span class="big">${use(it.ic)}</span><h2>${esc(tx(...it.t))}<small>${esc(sec==='l'?tx('Living in Taiwan','在台長住'):tx('Visiting Taiwan','來台觀光'))}</small></h2>${fsBtn}</div><div class="chains">${it.ch.map(k=>`<span style="background:${CH[k][1]}">${CH[k][0]}</span>`).join('')}</div><div class="flow" id="flow">${it.st.map((s,k)=>`<button data-k="${k}"><b>${esc(tx(s[0],s[1]))}</b></button>`).join('')}</div><div class="step" id="step"></div>`;
+    drawStep();
+    sd.innerHTML=`<div class="say"><small>${esc(tx('Show this to the clerk','給店員看'))}</small><strong class="notranslate" translate="no">${esc(it.say[0])}</strong>${L==='zh'?'':`<em>${esc(it.say[1])}</em>`}<button id="copy">${esc(tx('Copy','複製'))}</button></div><button class="donebtn${P_.done[dk()]?' on':''}" data-done>${P_.done[dk()]?'✓ '+esc(tx('Done','已完成')):esc(tx('I did this','我辦好了'))}</button><div class="keys">${it.k.map(k=>`<div><strong>${esc(k[0])}</strong><span>${esc(tx(k[1],k[2]))}</span></div>`).join('')}</div>${pager()}`;
+  }
+  $('r1').textContent=tx('This page\'s data','本頁資料');$('r2').textContent=tx('Other countries','其他國家');$('r3').textContent=tx('Stores & sources','超商與來源');
+  $('c1').innerHTML=`<h4>${esc(tx(cc.en,cc.zh))}</h4><p>${esc(tx(cc.nEn,cc.nZh))}</p><p>${esc(tx('Numbers refresh monthly from government data.','數字每月依政府資料更新。'))}</p>`;
+  $('c3').innerHTML=`<h4>${esc(tx('Stores by chain · Jun 2026','各家店數 · 2026/6'))}</h4><p>7‑ELEVEN 7,334 · FamilyMart 4,504 · Hi‑Life 1,823 · OKmart 370</p><ul>${SRC.map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('')}</ul><p>${esc(tx('Fees and rules are set by each chain and your bank.','手續費與規則以各超商與銀行為準。'))}</p>`;
+}
+document.addEventListener('click',e=>{
+  const fb=e.target.closest('#flow button');if(fb){stepI=+fb.dataset.k;drawStep();return}
+  const lg=e.target.closest('[data-lg]');if(lg){L=lg.dataset.lg;store.set('tsm-pl-'+cc.k,L);drawCountry();drawAuth();persist();return}
+  if(e.target.closest('[data-tr]')){store.set('tsm-tr',cc.gl);translate(cc.gl);return}
+  if(e.target.closest('#copy')){const t=$('sideP').querySelector('.say strong').textContent;navigator.clipboard?.writeText(t).then(()=>{$('copy').textContent=tx('Copied','已複製')},()=>{});return}
+  const fs=e.target.closest('[data-fs]');if(fs){try{document.fullscreenElement?document.exitFullscreen():$(fs.dataset.fs).requestFullscreen?.().catch(()=>{})}catch(x){}return}
+  const d=e.target.closest('.rows>button[data-d]');if(d){const r=d.parentElement,el=$(d.dataset.d),on=!el.classList.contains('on');r.querySelectorAll('.drawer').forEach(x=>x.classList.remove('on'));r.querySelectorAll('button i').forEach(x=>x.textContent='▸');if(on){el.classList.add('on');d.querySelector('i').textContent='▾'}}
+});
+addEventListener('keydown',e=>{if(!$('country').classList.contains('on')||!item||sec==='n'||sec==='t')return;const n=S[item].st.length;if(e.key==='ArrowRight'&&stepI<n-1){stepI++;drawStep()}if(e.key==='ArrowLeft'&&stepI>0){stepI--;drawStep()}});
+
+
+/* ---------- personal record: local first, Google sign-in syncs to Firestore ---------- */
+const FB={apiKey:"AIzaSyCoWtvMFuX5lsgPlfJvWVT3iEczjNO3csU",authDomain:"taiwan-store-map.firebaseapp.com",projectId:"taiwan-store-map",storageBucket:"taiwan-store-map.firebasestorage.app",messagingSenderId:"970183685544",appId:"1:970183685544:web:aad3932d53d98e6245999d"};
+let P_={done:{},saved:[]},user=null,fbOk=false,saveT;
+try{const p=JSON.parse(store.get('tsm-prof')||'{}');P_={done:p.done||{},saved:p.saved||[]}}catch(e){}
+const dk=()=>`${cc.k}-${sec}-${item}`;
+function persist(){store.set('tsm-prof',JSON.stringify(P_));if(!user||!fbOk)return;clearTimeout(saveT);saveT=setTimeout(()=>{
+  firebase.firestore().collection('users').doc(user.uid).set({country:cc?cc.k:'',lang:L,done:P_.done,saved:P_.saved,updated:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{});
+},600)}
+function drawAuth(){document.querySelectorAll('[data-auth]').forEach(b=>{b.innerHTML=user?`<b>${esc((user.displayName||user.email||'?').trim()[0].toUpperCase())}</b>${esc(tx('Me','我的'))}`:`<b>G</b>${esc(tx('Sign in','登入'))}`})}
+function loadJS(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+(async()=>{
+  const V='https://cdn.jsdelivr.net/npm/firebase@10.14.1/';
+  try{await loadJS(V+'firebase-app-compat.js');await loadJS(V+'firebase-auth-compat.js');await loadJS(V+'firebase-firestore-compat.js');
+    firebase.initializeApp(FB);fbOk=true;
+    firebase.auth().onAuthStateChanged(async u=>{user=u;drawAuth();
+      if(u){try{const d=await firebase.firestore().collection('users').doc(u.uid).get();const r=d.exists?d.data():{};
+        P_.done={...(r.done||{}),...P_.done};P_.saved=[...new Set([...(r.saved||[]),...P_.saved])].slice(0,100);persist();}catch(e){}}
+      if($('country').classList.contains('on'))drawCountry();});
+  }catch(e){fbOk=false}
+  drawAuth();
+})();
+drawAuth();
+async function signIn(){
+  if(!fbOk){alertBox(tx('Sign-in works on the live site.','正式網站上線後可登入。'));return}
+  try{await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){alertBox(tx('Sign-in was not completed.','登入沒有完成。'))}
+}
+function alertBox(t){const m=$('menu');m.innerHTML=`<p style="margin:0 0 6px">${esc(t)}</p><button data-mclose>OK</button>`;m.style.right='16px';m.style.top='64px';m.classList.add('on')}
+function openMenu(btn){const m=$('menu'),r=btn.getBoundingClientRect();
+  const n=Object.keys(P_.done).length,sv=P_.saved.length;
+  m.innerHTML=`<strong>${esc(user.displayName||user.email||'')}</strong><span class="priv">${n} ${esc(tx('things done','件辦好'))} · ${sv} ${esc(tx('saved','收藏'))}</span><span class="priv">${esc(tx('We keep only your country, language, ticks and saved questions.','只保存你的國家、語言、完成勾選和收藏。'))}</span><button data-signout>${esc(tx('Sign out','登出'))}</button><button data-mclose>${esc(tx('Close','關閉'))}</button>`;
+  m.style.top=Math.min(innerHeight-200,r.bottom+6)+'px';m.style.right=Math.max(8,innerWidth-r.right)+'px';m.classList.add('on')}
+document.addEventListener('click',async e=>{
+  const a=e.target.closest('[data-auth]');if(a){e.stopPropagation();user?openMenu(a):signIn();return}
+  if(e.target.closest('[data-signout]')){await firebase.auth().signOut();P_={done:{},saved:[]};store.set('tsm-prof','{}');$('menu').classList.remove('on');if($('country').classList.contains('on'))drawCountry();return}
+  if(e.target.closest('[data-mclose]')){$('menu').classList.remove('on');return}
+  if(e.target.closest('[data-done]')){const k=dk();if(P_.done[k])delete P_.done[k];else P_.done[k]=true;persist();drawCountry();if(!user&&P_.done[k])alertBox(tx('Saved on this device. Sign in with Google to keep it on every device.','已存在這台裝置。用 Google 登入，換裝置也看得到。'));return}
+  const st=e.target.closest('[data-star]');if(st){const k=st.dataset.star,i=P_.saved.indexOf(k);if(i>=0)P_.saved.splice(i,1);else P_.saved.push(k);persist();drawCountry();return}
+},true);
+document.addEventListener('submit',async e=>{if(e.target.id!=='ask')return;e.preventDefault();
+  const t=$('askT').value.trim(),s=$('askS');
+  if(!user){signIn();return}
+  if(t.length<3){s.textContent=tx('Please write a little more.','請多寫幾個字。');return}
+  try{await firebase.firestore().collection('questions').add({uid:user.uid,country:cc.k,text:t.slice(0,500),created:firebase.firestore.FieldValue.serverTimestamp()});$('askT').value='';s.textContent=tx('Sent. Thank you!','已送出，謝謝！')}catch(x){s.textContent=tx('Could not send. Please try again.','送出失敗，請再試一次。')}
+});
+
+/* ---------- people ---------- */
+const P=[
+ {k:'today',en:'Today',zh:'今天在台',t:'≈1.19M foreigners in Taiwan today 今天約 119 萬人',eq:1,note:'Estimate: residents (end of 2025) + visitors on an average day. 估算值。',keys:[['1.03M','residents 居留'],['163K','visitors on a day 單日訪客'],['6.95','nights per visit 平均停留夜'],['+8.5%','residents vs 2024']]},
+ {k:'res',en:'Residents',zh:'居留身分',t:'1.03M residents, end of 2025 居留人數',rows:[['Migrant workers 移工',752000],['Non-working 非勞動力',164000],['Foreign spouses 外籍配偶',63000],['Teachers 教師',10522],['Engineers 工程師',9400],['Business 商務',7768]],note:'Excludes Mainland China, Hong Kong and Macau. 不含陸港澳。',keys:[['73.1%','migrant workers 移工'],['17.7%','of workers in Taoyuan 桃園'],['20.8%','of spouses in New Taipei 新北'],['3.2%','teachers + engineers + business']]},
+ {k:'work',en:'Workers',zh:'移工',t:'873K migrant workers, Mar 2026 移工人數',rows:[['Indonesia 印尼',326000,'id'],['Vietnam 越南',294000,'vn'],['Philippines · Thailand · others 菲泰等',253000]],note:'Indonesia 37.3%, Vietnam 33.7%; the rest combined. 其餘國籍合計。',keys:[['37.3%','Indonesia 印尼'],['33.7%','Vietnam 越南'],['≈70%','care workers from Indonesia'],['≈40%','factory workers from Vietnam']]},
+ {k:'study',en:'Students',zh:'留學生',t:'140K+ international students, 2025–26 境外生',rows:[['Vietnam 越南',39695,'vn'],['Indonesia 印尼',16212,'id'],['Malaysia 馬來西亞',9686,'my'],['Japan 日本',8779,'jp'],['Hong Kong 香港',6874,'hk'],['Thailand 泰國',4765,'th'],['Philippines 菲律賓',4458,'ph'],['USA 美國',3985,'us']],note:'By country: 2024–25 school year (total 123,188). 各國為 113 學年。',keys:[['140K+','2025–26 total'],['≈30%','from Vietnam'],['#2','Indonesia'],['#4','Japan']]},
+ {k:'visit',en:'Visitors',zh:'觀光客',t:'8.57M visits in 2025 來台旅客',rows:[['Japan 日本',1146000,'jp'],['Hong Kong · Macau 港澳',974000,'hk'],['Korea 韓國',803000,'kr'],['USA 美國',560000,'us'],['Mainland China 中國大陸',533000,'cn'],['Philippines 菲律賓',501000,'ph'],['Vietnam 越南',363000,'vn'],['Thailand 泰國',327000,'th'],['Singapore 新加坡',314000,'sg'],['Malaysia 馬來西亞',305000,'my']],note:'Some country figures are estimates; Korea is reported between 0.80M and 1.02M. 部分為預估值。',keys:[['+9%','vs 2024'],['6.95','nights per visit'],['US$185','spent per day'],['9.8','nights for US visitors']]}];
+function showP(k){
+  L='en';const i=Math.max(0,P.findIndex(x=>x.k===k)),p=P[i];
+  $('prail').innerHTML=P.map((x,j)=>`<div class="st${j===i?' cur':''}"><h3><b>${j+1}</b><span class="lbl">${x.en}</span></h3><a class="one${j===i?' cur':''}" href="#people-${x.k}">${x.zh}</a></div>`).join('')+`<div class="track"><i style="left:calc(${(i+.5)/P.length*100}% - 5px)"></i></div>`;
+  $('qT').textContent=p.t;$('qNote').textContent=p.note;
+  if(p.eq)$('qChart').innerHTML=`<div class="big2">≈1.19M</div><div class="eq"><span>Residents 居留<b>1.03M</b></span>+<span>Visitors today 今日訪客<b>163K</b></span></div><div class="eq"><span>8.57M visits × 6.95 nights ÷ 365</span></div>`;
+  else{const mx=Math.max(...p.rows.map(r=>r[1]));$('qChart').innerHTML=p.rows.map(r=>`<div class="hb"><span>${r[2]?`<a href="#${r[2]}" style="color:inherit">${r[0]}</a>`:r[0]}</span><div><i data-w="${r[1]/mx*100}"></i></div><b>${fmt(r[1])}</b></div>`).join('');requestAnimationFrame(()=>$('qChart').querySelectorAll('i').forEach(e=>e.style.width=e.dataset.w+'%'))}
+  $('qKeys').innerHTML=p.keys.map(x=>`<div><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join('');
+  const a=P[(i-1+P.length)%P.length],b=P[(i+1)%P.length];
+  $('qPager').innerHTML=`<a href="#people-${a.k}">← ${a.en} ${a.zh}</a><a href="#people-${b.k}">${b.en} ${b.zh} →</a>`;
+}
+
+/* ---------- routing: #home, #people[-k], #<country>[-n|-t|-l-item|-v-item] ---------- */
+function route(){
+  const [a,b,c]=location.hash.slice(1).split('-'),ct=CK[a];
+  ['home','country','people'].forEach(v=>$(v).classList.remove('on'));
+  document.querySelectorAll('.drawer').forEach(d=>d.classList.remove('on'));document.querySelectorAll('.rows button i').forEach(x=>x.textContent='▸');
+  if(a==='people'){$('people').classList.add('on');showP(b);return}
+  if(!ct){$('home').classList.add('on');return}
+  if(cc!==ct){cc=ct;L=store.get('tsm-pl-'+ct.k)||ct.dl}
+  const ss=secs(ct);sec=['n','l','v','t'].includes(b)?b:ss[0][0];
+  const list=sec==='l'?LIVE:sec==='v'?VISIT:null;item=list?(list.includes(c)?c:list[0]):null;stepI=0;
+  $('country').classList.add('on');drawCountry();
+}
+addEventListener('hashchange',route);route();
+const tr=store.get('tsm-tr');if(tr)translate(tr);
+}
+</script>
+</body>
+</html>

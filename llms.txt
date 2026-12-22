@@ -1,0 +1,3 @@
+# Taiwan Store Map
+> A free guide for foreigners in Taiwan: one page per home country (Indonesia, Vietnam, Philippines, Thailand, Japan, Korea, Hong Kong, Mainland China, Malaysia, Singapore, USA, India, Myanmar, Germany, France, Spain), showing how many people from that country are in Taiwan and step-by-step convenience store services (ATM, bills, EasyCard top-up, train tickets, Wi-Fi, parcel pickup and sending, printing, travel info, food) in English or Chinese, with a Chinese phrase card to show the clerk.
+- Site: https://taiwan-store-map.github.io/
