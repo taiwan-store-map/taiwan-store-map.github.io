@@ -17,7 +17,7 @@ button,a{font:inherit;color:inherit}button{cursor:pointer;border:0;background:no
 :focus-visible{outline:3px solid var(--glow);outline-offset:2px}
 svg.i{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .view{height:100dvh;display:none}.view.on{display:grid}
-.goog-te-banner-frame,#goog-gt-tt,.skiptranslate iframe{display:none!important}#gt{display:none}
+.goog-te-banner-frame,#goog-gt-tt,.skiptranslate iframe,body>.skiptranslate,.goog-te-gadget,[class*="VIpgJd-ZVi9od"]{display:none!important}#gt{display:none}
 .flag{width:28px;height:20px;border-radius:4px;display:inline-block;flex:none;box-shadow:0 0 0 1px #0003}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -143,7 +143,7 @@ svg.i{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:1.8;st
 <section id="country" class="view">
   <header class="top">
     <div class="goal"><a href="#home" aria-label="Home 首頁"><svg class="i"><use href="#house"/></svg></a><i class="flag" id="cFlag"></i><strong id="cName" translate="no"></strong>
-      <div class="tg"><button data-lg="en">EN</button><button data-lg="zh">中文</button><button data-tr id="cTr"><svg class="i" style="width:14px;height:14px;vertical-align:-2px"><use href="#globe"/></svg> <span></span></button><button class="auth" data-auth></button></div></div>
+      <div class="tg"><button data-lg="en" translate="no">EN</button><button data-lg="zh" translate="no">中文</button><button data-tr id="cTr"><svg class="i" style="width:14px;height:14px;vertical-align:-2px"><use href="#globe"/></svg> <span></span></button><button class="auth" data-auth></button></div></div>
     <nav class="rail" id="rail"></nav>
   </header>
 <style>
